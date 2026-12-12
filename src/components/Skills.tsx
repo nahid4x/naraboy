@@ -1,4 +1,5 @@
 import { skillGroups } from "@/lib/skills";
+import Tilt from "./Tilt";
 
 export default function Skills() {
   return (
@@ -7,9 +8,9 @@ export default function Skills() {
       <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
         Areas I work in and the tools I use.
       </h2>
-      <div className="mt-14 grid gap-12 md:grid-cols-3">
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
         {skillGroups.map((g, i) => (
-          <div key={g.title} className="border-t border-white/15 pt-6">
+          <Tilt key={g.title} className="p-6 md:p-8">
             <p className="text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-2 text-xl font-semibold">{g.title}</h3>
             <ul className="mt-6">
@@ -21,7 +22,7 @@ export default function Skills() {
                   </li>
                 ))}
             </ul>
-          </div>
+          </Tilt>
         ))}
       </div>
     </section>

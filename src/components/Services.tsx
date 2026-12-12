@@ -1,5 +1,6 @@
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import Tilt from "./Tilt";
 
 export default function Services() {
   const shown = services.filter((s) => s.confirmed);
@@ -9,9 +10,9 @@ export default function Services() {
     <section id="services" className="px-6 py-24 md:px-16 md:py-32">
       <p className="text-xs uppercase tracking-[0.3em] text-cyan">Services</p>
       <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">How I can help.</h2>
-      <div className="mt-14">
+      <div className="mt-14 grid gap-6">
         {shown.map((s, i) => (
-          <div key={s.name} className="grid gap-4 border-t border-white/15 py-8 md:grid-cols-12 md:gap-10">
+          <Tilt key={s.name} className="grid gap-4 p-6 md:grid-cols-12 md:gap-10 md:p-8">
             <p className="text-xs text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="text-2xl font-semibold tracking-tight md:col-span-4 md:text-3xl">{s.name}</h3>
             <p className="text-muted md:col-span-5">{s.description}</p>
@@ -21,9 +22,8 @@ export default function Services() {
             >
               Discuss this &rarr;
             </a>
-          </div>
+          </Tilt>
         ))}
-        <div className="border-t border-white/15" />
       </div>
     </section>
   );

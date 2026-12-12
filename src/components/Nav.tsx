@@ -42,24 +42,24 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-bg/60 backdrop-blur-md">
-        <div className="flex items-center justify-between px-6 py-4 md:px-16">
+      <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+        <div className="glass flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-2 md:w-auto md:gap-10">
           <Link href="/" aria-label="NAHID, home" onClick={() => setOpen(false)} className="text-lg font-semibold tracking-[0.2em]">
             NAHID
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 text-sm md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 text-sm md:flex">
             {links.map((l) => (
               <a
                 key={l.id}
                 href={l.href}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`py-2 transition-colors hover:text-text ${active === l.id ? "text-cyan" : "text-muted"}`}
+                className={`rounded-full px-3 py-2 transition-all hover:-translate-y-0.5 hover:text-text ${active === l.id ? "bg-white/10 text-cyan" : "text-muted"}`}
               >
                 {l.label}
               </a>
             ))}
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="py-2 text-muted transition-colors hover:text-text">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="rounded-full px-3 py-2 text-muted transition-all hover:-translate-y-0.5 hover:text-text">
               GitHub
             </a>
           </nav>
@@ -80,7 +80,7 @@ export default function Nav() {
         </div>
       </header>
 
-      {/* Sibling of the header on purpose: backdrop-filter on an ancestor would trap this fixed overlay inside the header. */}
+      {/* Sibling of the header on purpose: a filtered ancestor would trap this fixed overlay. */}
       <div
         id="mobile-menu"
         hidden={!open}

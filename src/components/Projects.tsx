@@ -1,4 +1,5 @@
 import { projects } from "@/lib/projects";
+import Tilt from "./Tilt";
 
 export default function Projects() {
   const shown = projects.filter((p) => p.confirmed);
@@ -8,9 +9,9 @@ export default function Projects() {
     <section id="projects" className="px-6 py-24 md:px-16 md:py-32">
       <p className="text-xs uppercase tracking-[0.3em] text-cyan">Projects</p>
       <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">Selected work.</h2>
-      <div className="mt-14">
+      <div className="mt-14 grid gap-6">
         {shown.map((p, i) => (
-          <article key={p.name} className="group grid gap-6 border-t border-white/15 py-10 md:grid-cols-12 md:gap-10">
+          <Tilt key={p.name} outerClassName="group" className="grid gap-6 p-6 md:grid-cols-12 md:gap-10 md:p-10">
             <p className="text-xs text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</p>
             <div className="md:col-span-6">
               <h3 className="text-3xl font-semibold tracking-tight transition-colors group-hover:text-cyan md:text-5xl">
@@ -42,9 +43,8 @@ export default function Projects() {
                 </div>
               )}
             </div>
-          </article>
+          </Tilt>
         ))}
-        <div className="border-t border-white/15" />
       </div>
     </section>
   );

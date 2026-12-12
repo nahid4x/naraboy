@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import ContactForm from "./ContactForm";
+import Tilt from "./Tilt";
 
 export default function Contact() {
   return (
@@ -25,9 +26,9 @@ export default function Contact() {
             </a>
           </div>
         </div>
-        <div className="relative md:col-span-7">
+        <Tilt outerClassName="md:col-span-7" className="p-6 md:p-10">
           <ContactForm />
-        </div>
+        </Tilt>
       </div>
       <footer className="mt-24 border-t border-white/10 pt-6 text-sm text-muted">
         &copy; {new Date().getFullYear()} {site.name}

@@ -18,7 +18,7 @@ const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 type Status = { kind: "idle" | "loading" | "success" | "error"; text?: string };
 
 const field =
-  "w-full rounded-lg border border-white/15 bg-surface px-4 py-3 text-text placeholder:text-muted/70 focus-visible:border-cyan";
+  "w-full rounded-lg border border-white/15 bg-bg/60 shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] px-4 py-3 text-text placeholder:text-muted/70 focus-visible:border-cyan";
 
 export default function ContactForm() {
   const boxRef = useRef<HTMLDivElement>(null);

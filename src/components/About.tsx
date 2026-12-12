@@ -1,4 +1,5 @@
 import { about } from "@/lib/about";
+import Tilt from "./Tilt";
 
 export default function About() {
   return (
@@ -6,7 +7,7 @@ export default function About() {
       <p className="text-xs uppercase tracking-[0.3em] text-cyan">About</p>
       <div className="mt-4 grid gap-12 md:grid-cols-12 md:gap-16">
         <h2 className="text-3xl font-semibold tracking-tight md:col-span-5 md:text-5xl">{about.heading}</h2>
-        <div className="md:col-span-7">
+        <Tilt outerClassName="md:col-span-7" className="p-8 md:p-10">
           <div className="grid gap-5 text-muted md:text-lg">
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
@@ -20,7 +21,7 @@ export default function About() {
               </div>
             ))}
           </dl>
-        </div>
+        </Tilt>
       </div>
     </section>
   );

@@ -58,3 +58,47 @@ body {
   opacity: 0;
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
+
+@layer components {
+  .tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+  .tilt-content {
+    position: relative;
+    transform: translateZ(28px);
+  }
+  .glass-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  }
+  .glass-plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.13), transparent 55%);
+    opacity: var(--glow, 0);
+    transition: opacity 0.3s;
+  }
+  .glass {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 40px -16px rgba(0, 0, 0, 0.8);
+  }
+}
+
+.tier-css-only { display: none; }
+html[data-tier="css"] .tier-css-only { display: block; }
